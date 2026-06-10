@@ -63,7 +63,7 @@ function runTests() {
   // 1. Passes through input on stdout
   (test('passes through input on stdout', () => {
     const input = {
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-4-6',
       usage: { input_tokens: 100, output_tokens: 50 },
     };
     const inputStr = JSON.stringify(input);
@@ -81,7 +81,7 @@ function runTests() {
       {
         type: 'assistant',
         message: {
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-4-6',
           usage: {
             input_tokens: 1000,
             output_tokens: 500,
@@ -94,7 +94,7 @@ function runTests() {
       {
         type: 'assistant',
         message: {
-          model: 'claude-opus-4-20250514',
+          model: 'claude-opus-4-8',
           usage: {
             input_tokens: 25,
             output_tokens: 5,
@@ -117,7 +117,7 @@ function runTests() {
     const row = JSON.parse(content);
     assert.strictEqual(row.session_id, 'session-from-hook', 'Expected input session ID to be recorded');
     assert.strictEqual(row.transcript_path, transcriptPath, 'Expected transcript_path to be recorded');
-    assert.strictEqual(row.model, 'claude-opus-4-20250514', 'Expected last assistant model to be recorded');
+    assert.strictEqual(row.model, 'claude-opus-4-8', 'Expected last assistant model to be recorded');
     assert.strictEqual(row.input_tokens, 1025, 'Expected input_tokens to be summed from transcript');
     assert.strictEqual(row.output_tokens, 505, 'Expected output_tokens to be summed from transcript');
     assert.strictEqual(row.cache_write_tokens, 200, 'Expected cache write tokens to be summed from transcript');
@@ -155,7 +155,7 @@ function runTests() {
   // 5. Handles missing usage fields gracefully
   (test('handles missing usage fields gracefully', () => {
     const tmpHome = makeTempDir();
-    const input = { model: 'claude-sonnet-4-20250514' };
+    const input = { model: 'claude-sonnet-4-6' };
     const inputStr = JSON.stringify(input);
     const result = runScript(input, withTempHome(tmpHome));
     assert.strictEqual(result.code, 0, `Expected exit code 0, got ${result.code}`);
@@ -176,7 +176,7 @@ function runTests() {
   (test('prefers ECC_SESSION_ID over CLAUDE_SESSION_ID when both are present', () => {
     const tmpHome = makeTempDir();
     const input = {
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-4-6',
       usage: { input_tokens: 120, output_tokens: 30 },
     };
     const result = runScript(input, {
@@ -198,7 +198,7 @@ function runTests() {
     const tmpHome = makeTempDir();
     const input = {
       session_id: 'hook-session-abc',
-      model: 'claude-sonnet-4-20250514',
+      model: 'claude-sonnet-4-6',
       usage: { input_tokens: 120, output_tokens: 30 },
     };
     const result = runScript(input, {
@@ -224,7 +224,7 @@ function runTests() {
       {
         type: 'assistant',
         message: {
-          model: 'claude-opus-4-20250514',
+          model: 'claude-opus-4-8',
           usage: {
             input_tokens: 10000,
             output_tokens: 5000,
@@ -270,7 +270,7 @@ function runTests() {
       {
         type: 'assistant',
         message: {
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-4-6',
           usage: { input_tokens: 1000, output_tokens: 500 },
         },
       },
